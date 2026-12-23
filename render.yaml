@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: public-info-platform
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install --omit=dev
+    startCommand: node server/server.js --lan
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: TZ
+        value: Asia/Shanghai
+      - key: HOST
+        value: 0.0.0.0
+      - key: ACCESS_TOKEN
+        sync: false
+      - key: REFRESH_INTERVAL_MS
+        value: 300000
+      - key: CLIENT_POLL_MS
+        value: 60000

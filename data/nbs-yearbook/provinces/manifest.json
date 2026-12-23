@@ -1,0 +1,82 @@
+{
+  "downloadedAt": "2026-10-21T11:55:53.279Z",
+  "editions": [
+    {
+      "edition": 2015,
+      "dataYear": 2014,
+      "table": "地区生产总值和指数",
+      "file": "provinces/2015/CH0309.jpg",
+      "bytes": 315624
+    },
+    {
+      "edition": 2016,
+      "dataYear": 2015,
+      "table": "地区生产总值和指数",
+      "file": "provinces/2016/0309CH.jpg",
+      "bytes": 284921
+    },
+    {
+      "edition": 2017,
+      "dataYear": 2016,
+      "table": "地区生产总值(2016年)",
+      "file": "provinces/2017/CH0309.jpg",
+      "bytes": 613953
+    },
+    {
+      "edition": 2018,
+      "dataYear": 2017,
+      "table": "地区生产总值(2017年)",
+      "file": "provinces/2018/CH0309.jpg",
+      "bytes": 564931
+    },
+    {
+      "edition": 2019,
+      "dataYear": 2018,
+      "table": "地区生产总值(2018年)",
+      "file": "provinces/2019/C0309.jpg",
+      "bytes": 342983
+    },
+    {
+      "edition": 2020,
+      "dataYear": 2019,
+      "table": "地区生产总值(2019年)",
+      "file": "provinces/2020/C0309.jpg",
+      "bytes": 609655
+    },
+    {
+      "edition": 2021,
+      "dataYear": 2020,
+      "table": "地区生产总值(2020年)",
+      "file": "provinces/2021/C03-09.jpg",
+      "bytes": 598055
+    },
+    {
+      "edition": 2022,
+      "dataYear": 2021,
+      "table": "地区生产总值(2021年)",
+      "file": "provinces/2022/C03-09.jpg",
+      "bytes": 527880
+    },
+    {
+      "edition": 2023,
+      "dataYear": 2022,
+      "table": "地区生产总值(2022年)",
+      "file": "provinces/2023/C03-09.jpg",
+      "bytes": 627280
+    },
+    {
+      "edition": 2024,
+      "dataYear": 2023,
+      "table": "地区生产总值(2023年)",
+      "file": "provinces/2024/C03-09.jpg",
+      "bytes": 525706
+    },
+    {
+      "edition": 2025,
+      "dataYear": 2024,
+      "table": "地区生产总值(2024年)",
+      "file": "provinces/2025/C03-09.jpg",
+      "bytes": 550889
+    }
+  ]
+}

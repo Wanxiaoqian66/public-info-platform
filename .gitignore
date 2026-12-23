@@ -1,0 +1,12 @@
+node_modules/
+tmp/
+data/raw/
+data/cache/
+data/screener.json
+data/market.json
+data/auth.json
+data/tunnel.json
+data/tunnel.log
+tools/cloudflared.exe
+*.log
+.DS_Store

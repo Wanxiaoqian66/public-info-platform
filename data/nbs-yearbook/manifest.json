@@ -1,0 +1,293 @@
+{
+  "downloadedAt": "2026-10-05T07:33:20.879Z",
+  "editions": [
+    {
+      "edition": 2025,
+      "yearbookUrl": "https://www.stats.gov.cn/sj/ndsj/2025/indexch.htm",
+      "files": [
+        {
+          "table": "3-1 国内生产总值",
+          "title": "3-1 国内生产总值",
+          "file": "2025/C03-01.jpg",
+          "bytes": 614617,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C03-01.jpg"
+        },
+        {
+          "table": "3-2 国内生产总值构成",
+          "title": "3-2 国内生产总值构成",
+          "file": "2025/C03-02.jpg",
+          "bytes": 321481,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C03-02.jpg"
+        },
+        {
+          "table": "3-6 分行业增加值",
+          "title": "3-6 分行业增加值",
+          "file": "2025/C03-06.jpg",
+          "bytes": 124394,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C03-06.jpg"
+        },
+        {
+          "table": "3-7 三次产业和主要行业贡献率",
+          "title": "3-7 三次产业和主要行业贡献率",
+          "file": "2025/C03-07.jpg",
+          "bytes": 211321,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C03-07.jpg"
+        },
+        {
+          "table": "3-8 三次产业和主要行业对国内生产总值增长的拉动",
+          "title": "3-8 三次产业和主要行业对国内生产总值增长的拉动",
+          "file": "2025/C03-08.jpg",
+          "bytes": 187047,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C03-08.jpg"
+        },
+        {
+          "table": "3-14 三大需求对国内生产总值增长的贡献率和拉动",
+          "title": "3-14 三大需求对国内生产总值增长的贡献率和拉动",
+          "file": "2025/C03-14.jpg",
+          "bytes": 150924,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C03-14.jpg"
+        }
+      ]
+    },
+    {
+      "edition": 2023,
+      "yearbookUrl": "https://www.stats.gov.cn/sj/ndsj/2023/indexch.htm",
+      "files": [
+        {
+          "table": "3-1 国内生产总值",
+          "title": "3-1 国内生产总值",
+          "file": "2023/C03-01.jpg",
+          "bytes": 616352,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2023/html/C03-01.jpg"
+        },
+        {
+          "table": "3-2 国内生产总值构成",
+          "title": "3-2 国内生产总值构成",
+          "file": "2023/C03-02.jpg",
+          "bytes": 310451,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2023/html/C03-02.jpg"
+        },
+        {
+          "table": "3-6 分行业增加值",
+          "title": "3-6 分行业增加值",
+          "file": "2023/C03-06.jpg",
+          "bytes": 119014,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2023/html/C03-06.jpg"
+        },
+        {
+          "table": "3-7 三次产业和主要行业贡献率",
+          "title": "3-7 三次产业和主要行业贡献率",
+          "file": "2023/C03-07.jpg",
+          "bytes": 201045,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2023/html/C03-07.jpg"
+        },
+        {
+          "table": "3-8 三次产业和主要行业对国内生产总值增长的拉动",
+          "title": "3-8 三次产业和主要行业对国内生产总值增长的拉动",
+          "file": "2023/C03-08.jpg",
+          "bytes": 183552,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2023/html/C03-08.jpg"
+        },
+        {
+          "table": "3-14 三大需求对国内生产总值增长的贡献率和拉动",
+          "title": "3-14 三大需求对国内生产总值增长的贡献率和拉动",
+          "file": "2023/C03-14.jpg",
+          "bytes": 140147,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2023/html/C03-14.jpg"
+        }
+      ]
+    },
+    {
+      "edition": 2021,
+      "yearbookUrl": "https://www.stats.gov.cn/sj/ndsj/2021/indexch.htm",
+      "files": [
+        {
+          "table": "3-1 国内生产总值",
+          "title": "3-1 国内生产总值",
+          "file": "2021/C03-01.jpg",
+          "bytes": 567097,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2021/html/C03-01.jpg"
+        },
+        {
+          "table": "3-2 国内生产总值构成",
+          "title": "3-2 国内生产总值构成",
+          "file": "2021/C03-02.jpg",
+          "bytes": 294461,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2021/html/C03-02.jpg"
+        },
+        {
+          "table": "3-6 分行业增加值",
+          "title": "3-6 分行业增加值",
+          "file": "2021/C03-06.jpg",
+          "bytes": 124716,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2021/html/C03-06.jpg"
+        },
+        {
+          "table": "3-7 三次产业和主要行业贡献率",
+          "title": "3-7 三次产业和主要行业贡献率",
+          "file": "2021/C03-07.jpg",
+          "bytes": 191586,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2021/html/C03-07.jpg"
+        },
+        {
+          "table": "3-8 三次产业和主要行业对国内生产总值增长的拉动",
+          "title": "3-8 三次产业和主要行业对国内生产总值增长的拉动",
+          "file": "2021/C03-08.jpg",
+          "bytes": 172152,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2021/html/C03-08.jpg"
+        },
+        {
+          "table": "3-14 三大需求对国内生产总值增长的贡献率和拉动",
+          "title": "3-14 三大需求对国内生产总值增长的贡献率和拉动",
+          "file": "2021/C03-14.jpg",
+          "bytes": 135700,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2021/html/C03-14.jpg"
+        }
+      ]
+    },
+    {
+      "edition": 2020,
+      "yearbookUrl": "https://www.stats.gov.cn/sj/ndsj/2020/indexch.htm",
+      "files": [
+        {
+          "table": "3-1 国内生产总值",
+          "title": "3-1 国内生产总值",
+          "file": "2020/C0301.jpg",
+          "bytes": 537319,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2020/html/C0301.jpg"
+        },
+        {
+          "table": "3-2 国内生产总值构成",
+          "title": "3-2 国内生产总值构成",
+          "file": "2020/C0302.jpg",
+          "bytes": 290956,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2020/html/C0302.jpg"
+        },
+        {
+          "table": "3-6 分行业增加值",
+          "title": "3-6 分行业增加值",
+          "file": "2020/C0306.jpg",
+          "bytes": 126018,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2020/html/C0306.jpg"
+        },
+        {
+          "table": "3-7 三次产业和主要行业贡献率",
+          "title": "3-7 三次产业和主要行业贡献率",
+          "file": "2020/C0307.jpg",
+          "bytes": 216898,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2020/html/C0307.jpg"
+        },
+        {
+          "table": "3-8 三次产业和主要行业对国内生产总值增长的拉动",
+          "title": "3-8 三次产业和主要行业对国内生产总值增长的拉动",
+          "file": "2020/C0308.jpg",
+          "bytes": 184546,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2020/html/C0308.jpg"
+        },
+        {
+          "table": "3-14 三大需求对国内生产总值增长的贡献率和拉动",
+          "title": "3-14 三大需求对国内生产总值增长的贡献率和拉动",
+          "file": "2020/C0314.jpg",
+          "bytes": 135730,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2020/html/C0314.jpg"
+        }
+      ]
+    },
+    {
+      "edition": 2018,
+      "yearbookUrl": "https://www.stats.gov.cn/sj/ndsj/2018/indexch.htm",
+      "files": [
+        {
+          "table": "3-1 国内生产总值",
+          "title": "3-1 国内生产总值",
+          "file": "2018/CH0301.jpg",
+          "bytes": 599912,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2018/html/CH0301.jpg"
+        },
+        {
+          "table": "3-2 国内生产总值构成",
+          "title": "3-2 国内生产总值构成",
+          "file": "2018/CH0302.jpg",
+          "bytes": 327034,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2018/html/CH0302.jpg"
+        },
+        {
+          "table": "3-6 分行业增加值",
+          "title": "3-6 分行业增加值",
+          "file": "2018/CH0306.jpg",
+          "bytes": 120996,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2018/html/CH0306.jpg"
+        },
+        {
+          "table": "3-7 三次产业和主要行业贡献率",
+          "title": "3-7 三次产业和主要行业贡献率",
+          "file": "2018/CH0307.jpg",
+          "bytes": 180241,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2018/html/CH0307.jpg"
+        },
+        {
+          "table": "3-8 三次产业和主要行业对国内生产总值增长的拉动",
+          "title": "3-8 三次产业和主要行业对国内生产总值增长的拉动",
+          "file": "2018/CH0308.jpg",
+          "bytes": 163308,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2018/html/CH0308.jpg"
+        },
+        {
+          "table": "3-14 三大需求对国内生产总值增长的贡献率和拉动",
+          "title": "3-14 分地区资本形成总额及构成(2017年)",
+          "file": "2018/CH0314.jpg",
+          "bytes": 149801,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2018/html/CH0314.jpg"
+        }
+      ]
+    },
+    {
+      "edition": 2016,
+      "yearbookUrl": "https://www.stats.gov.cn/sj/ndsj/2016/indexch.htm",
+      "files": [
+        {
+          "table": "3-1 国内生产总值",
+          "title": "3-1 国内生产总值",
+          "file": "2016/0301CH.jpg",
+          "bytes": 466908,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2016/html/0301CH.jpg"
+        },
+        {
+          "table": "3-2 国内生产总值构成",
+          "title": "3-2 国内生产总值构成",
+          "file": "2016/0302CH.jpg",
+          "bytes": 307609,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2016/html/0302CH.jpg"
+        },
+        {
+          "table": "3-6 分行业增加值",
+          "title": "3-6 分行业增加值",
+          "file": "2016/0306CH.jpg",
+          "bytes": 125138,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2016/html/0306CH.jpg"
+        },
+        {
+          "table": "3-7 三次产业和主要行业贡献率",
+          "title": "3-7 三次产业和主要行业贡献率",
+          "file": "2016/0307CH.jpg",
+          "bytes": 177569,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2016/html/0307CH.jpg"
+        },
+        {
+          "table": "3-8 三次产业和主要行业对国内生产总值增长的拉动",
+          "title": "3-8 三次产业和主要行业对国内生产总值增长的拉动",
+          "file": "2016/0308CH.jpg",
+          "bytes": 157426,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2016/html/0308CH.jpg"
+        },
+        {
+          "table": "3-14 三大需求对国内生产总值增长的贡献率和拉动",
+          "title": "3-14 支出法国内生产总值及构成",
+          "file": "2016/0314CH.jpg",
+          "bytes": 306698,
+          "url": "https://www.stats.gov.cn/sj/ndsj/2016/html/0314CH.jpg"
+        }
+      ]
+    }
+  ]
+}

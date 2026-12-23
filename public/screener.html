@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A 股股息筛选器（不含创业板） · 即时公共信息平台</title>
+    <meta name="description" content="覆盖沪深主板、科创板与北交所的股息率、派息率、自由现金流、连续分红与年度 ROE 筛选工具，不含创业板。" />
+    <link rel="stylesheet" href="/styles.css?v=20261025-roe-audit" />
+  </head>
+  <body>
+    <div class="app app-wide">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="30" height="30">
+              <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#sg)" />
+              <path d="M9 22V15M15 22V10M21 22v-4M26 22v-9" stroke="#fff" stroke-width="2.2" stroke-linecap="round" />
+              <defs>
+                <linearGradient id="sg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#7c3aed" />
+                  <stop offset="1" stop-color="#2563eb" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>A 股股息筛选器</h1>
+            <p id="meta-sub">不含创业板 · 股息率 · 派息率 · 自由现金流 · 连续分红 · 年度 ROE</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="status-badge" id="status-badge" data-mode="loading">
+            <span class="dot"></span>
+            <span id="status-text">加载中…</span>
+          </div>
+          <div class="clock">
+            <div class="clock-row"><span class="clock-label">数据集</span><strong id="built-at">—</strong></div>
+            <div class="clock-row"><span class="clock-label">财年</span><strong id="fiscal-year">—</strong></div>
+          </div>
+          <a class="btn btn-ghost" href="/market">A股行情</a>
+          <a class="btn btn-ghost" href="/">← 返回看板</a>
+          <button class="btn" id="rebuild-btn" type="button">
+            <span class="btn-icon" aria-hidden="true">⟳</span>
+            <span id="rebuild-label">重建数据</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="panel build-panel" id="build-panel" style="display: none">
+        <div class="panel-head">
+          <h2>正在构建 A 股数据集</h2>
+          <span class="panel-sub" id="build-percent">0%</span>
+        </div>
+        <div class="progress"><div class="progress-bar" id="progress-bar" style="width: 0%"></div></div>
+        <div class="build-note" id="build-phase">准备中…</div>
+      </section>
+
+      <section class="panel warn-panel" id="warn-panel" style="display: none">
+        <div class="panel-head"><h2>数据源提示</h2><span class="panel-sub" id="warn-source">—</span></div>
+        <ul class="notes" id="warn-list"></ul>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>筛选条件</h2>
+          <span class="panel-sub">留空表示不限制；条件之间为「且」关系</span>
+        </div>
+
+        <div class="filters">
+          <div class="filter-group">
+            <label>股息率（%）</label>
+            <div class="filter-inputs">
+              <input type="number" id="yieldMin" step="0.1" min="0" placeholder="≥ 例如 4" />
+              <span class="filter-sep">至</span>
+              <input type="number" id="yieldMax" step="0.1" min="0" placeholder="≤" />
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label>派息率（%）</label>
+            <div class="filter-inputs">
+              <input type="number" id="payoutMin" step="1" min="0" placeholder="≥ 例如 30" />
+              <span class="filter-sep">至</span>
+              <input type="number" id="payoutMax" step="1" min="0" placeholder="≤" />
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label>自由现金流（亿元）</label>
+            <div class="filter-inputs">
+              <input type="number" id="fcfMin" step="1" placeholder="最近年度 ≥" />
+              <input type="number" id="fcfAvgMin" step="1" placeholder="近3年均值 ≥" />
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label>持续股息（年）</label>
+            <div class="filter-inputs">
+              <input type="number" id="divStreakMin" step="1" min="0" max="7" placeholder="连续分红 ≥" />
+              <input type="number" id="growthStreakMin" step="1" min="0" max="6" placeholder="连续增长 ≥" />
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label>规模与估值</label>
+            <div class="filter-inputs">
+              <input type="number" id="marketCapMin" step="1" min="0" placeholder="市值(亿) ≥" />
+              <input type="number" id="peMax" step="1" placeholder="PE ≤" />
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label>ROE（%）</label>
+            <div class="filter-inputs">
+              <input type="number" id="roeMin" step="0.1" placeholder="≥ 例如 10" />
+              <span class="filter-sep">至</span>
+              <input type="number" id="roeMax" step="0.1" placeholder="≤" />
+            </div>
+          </div>
+
+          <div class="filter-group wide">
+            <label>范围</label>
+            <div class="filter-inputs">
+              <select id="board">
+                <option value="">全部板块</option>
+                <option>主板</option>
+                <option>科创板</option>
+                <option>北交所</option>
+              </select>
+              <select id="industry"><option value="">全部行业</option></select>
+              <input type="text" id="q" placeholder="代码或名称" />
+            </div>
+          </div>
+        </div>
+
+        <div class="switch-row">
+          <label class="switch"><input type="checkbox" id="excludeFinancial" /> 排除金融行业（银行/保险/证券的自由现金流不具可比性）</label>
+          <label class="switch"><input type="checkbox" id="positiveFcf" /> 仅保留自由现金流为正</label>
+          <label class="switch"><input type="checkbox" id="excludeSt" checked /> 排除 ST / 退市股</label>
+        </div>
+
+        <div class="filter-actions">
+          <div class="presets" id="presets"></div>
+          <div class="action-buttons">
+            <button class="btn btn-ghost" id="reset-btn" type="button">重置</button>
+            <button class="btn btn-ghost" id="export-btn" type="button">导出 CSV</button>
+            <button class="btn" id="apply-btn" type="button">应用筛选</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2 id="result-title">筛选结果</h2>
+          <span class="panel-sub" id="page-info">—</span>
+        </div>
+        <div class="hint-bar" id="hint-bar" style="display: none">
+          <span id="hint-text"></span>
+          <button class="btn btn-ghost" id="hint-action" type="button">包含金融行业</button>
+        </div>
+        <div class="table-scroll table-tall" id="result-table"></div>
+        <div class="pager" id="pager"></div>
+      </section>
+
+      <section class="panel" id="roe-audit-panel" style="display: none">
+        <div class="panel-head">
+          <h2>ROE 公告值与公式验算差异</h2>
+          <span class="panel-sub" id="roe-audit-meta">—</span>
+        </div>
+        <div class="notes" id="roe-audit-summary" style="padding-bottom: 8px"></div>
+        <div class="table-scroll" id="roe-audit-table" style="max-height: 440px"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>指标口径</h2><span class="panel-sub">数据来自公开渠道，可核查</span></div>
+        <ul class="notes" id="defs"></ul>
+      </section>
+
+      <footer class="footer">
+        <span>本页仅做数据汇总展示，不构成任何投资建议；股息与财务数据以公司公告为准。</span>
+        <span id="footer-meta"></span>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/screener.js?v=20261025-roe-audit"></script>
+  </body>
+</html>

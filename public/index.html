@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>即时公共信息平台 · 中国 GDP</title>
+    <meta name="description" content="以中国 GDP 实时数据为首个模块的公共信息平台，数据来自公开数据源，发布后自动更新。" />
+    <link rel="stylesheet" href="/styles.css?v=20261119-trade-categories" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="30" height="30">
+              <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#g)" />
+              <path d="M9 21.5V13M14.5 21.5V9M20 21.5v-5.5M25.5 21.5v-9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" />
+              <defs>
+                <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#2563eb" />
+                  <stop offset="1" stop-color="#0891b2" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>即时公共信息平台</h1>
+            <p id="brand-sub">公开数据源 · 定时巡检 · 发布即更新</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="status-badge" id="status-badge" data-mode="loading">
+            <span class="dot"></span>
+            <span id="status-text">连接中…</span>
+          </div>
+          <div class="clock">
+            <div class="clock-row">
+              <span class="clock-label">数据快照</span>
+              <strong id="snapshot-time">—</strong>
+            </div>
+            <div class="clock-row">
+              <span class="clock-label">下次巡检</span>
+              <strong id="next-refresh">—</strong>
+            </div>
+          </div>
+          <button class="btn" id="refresh-btn" type="button">
+            <span class="btn-icon" aria-hidden="true">⟳</span>
+            <span id="refresh-label">立即更新</span>
+          </button>
+          <a class="btn btn-ghost" href="/market" title="A 股行情（不含创业板）">A股行情 →</a>
+          <a class="btn btn-ghost" href="/screener" title="A 股股息筛选器">股息筛选 →</a>
+        </div>
+      </header>
+
+      <nav class="tabs" id="module-tabs" aria-label="模块导航"></nav>
+
+      <main class="layout">
+        <section class="content" id="content">
+          <div class="skeleton-wrap" id="loading-state">
+            <div class="skeleton title"></div>
+            <div class="cards" id="skeleton-cards"></div>
+            <div class="skeleton chart"></div>
+          </div>
+        </section>
+
+        <aside class="sidebar">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>数据发布动态</h2>
+              <span class="panel-sub" id="event-count">—</span>
+            </div>
+            <ol class="events" id="events"></ol>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>平台模块</h2>
+              <span class="panel-sub">可扩展</span>
+            </div>
+            <ul class="module-list" id="module-list"></ul>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>运行状态</h2>
+              <span class="panel-sub" id="scheduler-state">—</span>
+            </div>
+            <dl class="kv" id="runtime-kv"></dl>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>手机访问</h2>
+              <span class="panel-sub" id="lan-state">检测中…</span>
+            </div>
+            <div class="lan-body" id="lan-body"></div>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="footer">
+        <span>数据来源：国家统计局口径的公开转载数据、世界银行开放数据 API 等公开渠道；本平台仅做汇总展示，不作为投资或决策依据。</span>
+        <span id="footer-meta"></span>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/app.js?v=20261119-trade-categories"></script>
+  </body>
+</html>

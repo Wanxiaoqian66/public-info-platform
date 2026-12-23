@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A 股行情（不含创业板） · 即时公共信息平台</title>
+    <meta
+      name="description"
+      content="通过东方财富接入沪深主板、科创板和北交所 A 股的实时行情、成交数据与历史 K 线，不含创业板。"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app app-wide">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="30" height="30">
+              <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#mg)" />
+              <path d="M7 23h4v-6H7zm7 0h4V11h-4zm7 0h4v-9h-4z" fill="#fff" opacity=".92" />
+              <defs>
+                <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#e11d48" />
+                  <stop offset="1" stop-color="#f97316" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>A 股行情监控</h1>
+            <p id="brand-sub">东方财富 · 沪深主板 / 科创板 / 北交所 · 不含创业板</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="status-badge" id="status-badge" data-mode="loading">
+            <span class="dot"></span>
+            <span id="status-text">连接中…</span>
+          </div>
+          <div class="clock">
+            <div class="clock-row"><span class="clock-label">交易日</span><strong id="trade-date">—</strong></div>
+            <div class="clock-row"><span class="clock-label">行情更新</span><strong id="quote-time">—</strong></div>
+          </div>
+          <a class="btn btn-ghost" href="/">← 返回看板</a>
+          <a class="btn btn-ghost" href="/screener">股息筛选</a>
+          <button class="btn" id="refresh-btn" type="button">
+            <span class="btn-icon" aria-hidden="true">⟳</span>
+            <span id="refresh-label">刷新行情</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="market-hero">
+        <div>
+          <div class="market-kicker">EASTMONEY · A-SHARE UNIVERSE</div>
+          <h2>沪深主板、科创与北交所，一处查询</h2>
+          <p>
+            股票池覆盖沪市主板、深市主板、科创板与北交所，按要求不接入创业板。支持按涨跌、成交额、
+            换手率、估值筛选，点开任意股票即可查看日、周、月及分钟 K 线。
+          </p>
+          <div class="chip-row">
+            <span class="chip online">实时行情</span>
+            <span class="chip">日 / 周 / 月 K</span>
+            <span class="chip">前 / 后复权</span>
+            <span class="chip">CSV 导出</span>
+          </div>
+        </div>
+        <div class="market-hero-side">
+          <div class="hero-number"><strong id="hero-count">—</strong><span>只 A 股</span></div>
+          <div class="hero-caption" id="hero-caption">正在载入东方财富全市场数据…</div>
+        </div>
+      </section>
+
+      <section class="cards market-cards">
+        <article class="card">
+          <div class="card-label">上涨 / 下跌</div>
+          <div class="card-value market-split"><span id="up-count">—</span><span class="muted">/</span><span id="down-count">—</span></div>
+          <div class="card-hint" id="flat-count">平盘与停牌统计载入中</div>
+        </article>
+        <article class="card" data-accent="cyan">
+          <div class="card-label">覆盖范围成交额</div>
+          <div class="card-value" id="turnover">—</div>
+          <div class="card-hint">按当前行情快照汇总；收盘后为当日成交额</div>
+        </article>
+        <article class="card" data-accent="violet">
+          <div class="card-label">覆盖范围总市值</div>
+          <div class="card-value" id="market-cap">—</div>
+          <div class="card-hint">总股本 × 最新价 / 收盘价</div>
+        </article>
+        <article class="card" data-accent="amber">
+          <div class="card-label">实时行情覆盖</div>
+          <div class="card-value" id="coverage">—</div>
+          <div class="card-hint" id="source-caption">东方财富行情中心</div>
+        </article>
+      </section>
+
+      <section class="panel warn-panel" id="warn-panel" style="display: none">
+        <div class="panel-head"><h2>数据源提示</h2><span class="panel-sub" id="warn-source">—</span></div>
+        <ul class="notes" id="warn-list"></ul>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>全市场筛选</h2>
+          <span class="panel-sub">默认按成交额排序；点击表头或股票行可查看 K 线</span>
+        </div>
+        <div class="filters market-filters">
+          <div class="filter-group wide">
+            <label>搜索与范围</label>
+            <div class="filter-inputs">
+              <input type="text" id="q" placeholder="代码或名称，例如 600519 / 茅台" />
+              <select id="board"><option value="">全部板块</option></select>
+              <select id="industry"><option value="">全部行业</option></select>
+            </div>
+          </div>
+          <div class="filter-group">
+            <label>涨跌状态</label>
+            <div class="filter-inputs">
+              <select id="change">
+                <option value="">全部股票</option>
+                <option value="up">上涨</option>
+                <option value="down">下跌</option>
+                <option value="flat">平盘</option>
+                <option value="active">仅交易中 / 有报价</option>
+              </select>
+            </div>
+          </div>
+          <div class="filter-group">
+            <label>排序</label>
+            <div class="filter-inputs">
+              <select id="sort">
+                <option value="amount:desc">成交额 从高到低</option>
+                <option value="changePct:desc">涨幅 从高到低</option>
+                <option value="changePct:asc">跌幅 从高到低</option>
+                <option value="turnover:desc">换手率 从高到低</option>
+                <option value="marketCapYi:desc">总市值 从高到低</option>
+                <option value="price:desc">价格 从高到低</option>
+                <option value="peTtm:asc">PE 从低到高</option>
+                <option value="pb:asc">PB 从低到高</option>
+                <option value="code:asc">代码升序</option>
+              </select>
+            </div>
+          </div>
+          <div class="filter-group">
+            <label>股价与换手</label>
+            <div class="filter-inputs">
+              <input type="number" id="minPrice" step="0.01" min="0" placeholder="股价 ≥" />
+              <input type="number" id="maxPrice" step="0.01" min="0" placeholder="股价 ≤" />
+              <input type="number" id="minTurnover" step="0.1" min="0" placeholder="换手率 ≥ %" />
+            </div>
+          </div>
+        </div>
+        <div class="switch-row">
+          <label class="switch"><input type="checkbox" id="excludeSt" /> 排除 ST / 退市整理股票</label>
+          <span class="filter-note">行业采用东方财富二级行业分类。实时字段缺失时自动显示最近交易日收盘数据。</span>
+        </div>
+        <div class="filter-actions">
+          <div class="presets" id="presets">
+            <button class="win-btn" type="button" data-preset="all">全部范围内股票</button>
+            <button class="win-btn" type="button" data-preset="active">成交活跃</button>
+            <button class="win-btn" type="button" data-preset="gainers">今日上涨</button>
+            <button class="win-btn" type="button" data-preset="lowpe">低 PE 排序</button>
+          </div>
+          <div class="action-buttons">
+            <button class="btn btn-ghost" id="reset-btn" type="button">重置</button>
+            <button class="btn btn-ghost" id="export-btn" type="button">导出当前结果</button>
+            <button class="btn" id="apply-btn" type="button">应用筛选</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2 id="result-title">A 股行情</h2>
+          <span class="panel-sub" id="page-info">—</span>
+        </div>
+        <div class="table-scroll table-tall market-table-wrap" id="result-table">
+          <div class="empty">正在载入 A 股行情…</div>
+        </div>
+        <div class="pager" id="pager"></div>
+      </section>
+
+      <section class="panel kline-panel" id="detail-panel" style="display: none">
+        <div class="detail-head">
+          <div>
+            <div class="detail-eyebrow">个股详情 · K 线</div>
+            <h2 id="detail-title">—</h2>
+            <div class="detail-sub" id="detail-sub">—</div>
+          </div>
+          <button class="btn btn-ghost" id="detail-close" type="button">收起</button>
+        </div>
+
+        <div class="detail-quote" id="detail-quote"></div>
+
+        <div class="kline-toolbar">
+          <div class="period-group" id="period-group">
+            <button class="win-btn" type="button" data-period="5m">5 分</button>
+            <button class="win-btn" type="button" data-period="15m">15 分</button>
+            <button class="win-btn" type="button" data-period="30m">30 分</button>
+            <button class="win-btn" type="button" data-period="60m">60 分</button>
+            <button class="win-btn active" type="button" data-period="day">日 K</button>
+            <button class="win-btn" type="button" data-period="week">周 K</button>
+            <button class="win-btn" type="button" data-period="month">月 K</button>
+          </div>
+          <div class="kline-actions">
+            <select id="adjust">
+              <option value="qfq">前复权</option>
+              <option value="none">不复权</option>
+              <option value="hfq">后复权</option>
+            </select>
+            <select id="limit">
+              <option value="120">最近 120 根</option>
+              <option value="250" selected>最近 250 根</option>
+              <option value="500">最近 500 根</option>
+              <option value="1000">最近 1000 根</option>
+            </select>
+            <a class="btn btn-ghost" id="kline-export" href="#" download>导出 K 线</a>
+          </div>
+        </div>
+
+        <div class="kline-legend" id="kline-legend"></div>
+        <div class="kline-chart-wrap">
+          <div class="kline-chart" id="kline-chart"><div class="empty">选择股票后载入 K 线…</div></div>
+          <div class="tooltip" id="kline-tooltip" role="status"></div>
+        </div>
+        <div class="table-scroll kline-table-wrap">
+          <table id="kline-table"></table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>数据口径与更新</h2><span class="panel-sub">东方财富公开行情接口</span></div>
+        <ul class="notes">
+          <li><strong>股票池：</strong>东方财富数据中心「估值分析」日报，按最新交易日返回沪深主板、科创板与北交所 A 股；不接入创业板，也不包含 B 股、基金、债券与指数。</li>
+          <li><strong>盘中行情：</strong>最新价、涨跌额、涨跌幅、今开、最高、最低、昨收、成交量、成交额、振幅、换手率、量比、PE、PB、市值均来自东方财富行情中心。</li>
+          <li><strong>成交量：</strong>东方财富原始单位是「手」，本页换算为「股」后展示；1 手 = 100 股。</li>
+          <li><strong>历史 K 线：</strong>按股票代码实时请求，前复权适合观察连续走势，不复权保留实际成交价格，后复权适合计算长期收益。</li>
+          <li><strong>成交字段：</strong>每条 K 线均包含成交量、成交额和换手率；成交额与换手率取行情源原始值，不用价格乘成交量估算。</li>
+          <li><strong>降级策略：</strong>东方财富实时行情接口限流时，页面继续展示最近交易日收盘价与涨跌幅；股票池不会因此缺失，单股 K 线仍可正常查询。</li>
+          <li>本页仅做公开行情汇总，不构成投资建议。交易日 09:15–11:30、13:00–15:00 为盘中刷新时段。</li>
+        </ul>
+      </section>
+
+      <footer class="footer">
+        <span>数据来源：东方财富网公开行情与数据中心接口；行情可能存在延迟，以交易所与券商终端为准。</span>
+        <span id="footer-meta">—</span>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/market.js"></script>
+  </body>
+</html>

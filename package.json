@@ -1,0 +1,20 @@
+{
+  "name": "public-info-platform",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "即时公共信息平台：以「中国 GDP 实时更新」为首个数据模块的轻量级公共信息看板",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node server/server.js",
+    "lan": "node server/server.js --lan",
+    "fetch": "node scripts/fetch-once.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@tesseract.js-data/chi_sim": "^1.0.0",
+    "tesseract.js": "^7.0.0"
+  }
+}
